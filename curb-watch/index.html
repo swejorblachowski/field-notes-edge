@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Curb Watch | Field Notes</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../app.mjs"></script>
+</head>
+<body data-start="curb">
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true">✳</span> Field Notes</a>
+      <span class="mono edition">PROJECT NOTEBOOK / 01</span>
+      <a class="jump" href="#about">How it works <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow"><span></span> PRIVACY AT THE EDGE</p>
+      <h1>Catch the signal.<br><em>Keep less data.</em></h1>
+      <div class="intro-aside">
+        <p>Two small experiments in spotting everyday risks without keeping the footage or the call.</p>
+        <p class="mono margin-note">02 PROTOTYPES<br>01 LOCAL-FIRST RULE</p>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Experiments">
+      <a href="../curb-watch/" id="curb-link" aria-current="page"><small>01</small> Curb Watch</a>
+      <a href="../call-check/" id="call-link"><small>02</small> Call Check</a>
+      <span class="mono demo-label">INTERACTIVE DEMOS</span>
+    </nav>
+
+    <section id="curb" aria-labelledby="curb-title">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / STREET SAFETY</p><h2 id="curb-title">Curb Watch</h2></div>
+        <p>A near-miss counter built around motion, not identity. Replay a crossing and see what gets counted.</p>
+      </div>
+      <div class="workbench">
+        <article class="card map-card">
+          <header class="card-head"><span class="mono">A. HOTSPOT MAP</span><span class="tag" id="map-source">Fictional block</span></header>
+          <div class="map-box" id="map-box">
+            <svg viewBox="0 0 660 350" preserveAspectRatio="none" aria-hidden="true">
+              <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#d4dbe2"/></pattern></defs>
+              <rect width="660" height="350" fill="url(#grid)"/>
+              <g fill="#dce7db" stroke="#bccdbd" stroke-width="2">
+                <rect x="28" y="25" width="134" height="86" rx="3"/><rect x="504" y="244" width="134" height="78" rx="3"/>
+              </g>
+              <g fill="#e2e4df" stroke="#c9cec7" stroke-width="2">
+                <rect x="28" y="238" width="134" height="41"/><rect x="26" y="292" width="136" height="30"/>
+                <rect x="278" y="32" width="154" height="82"/><rect x="285" y="238" width="157" height="84"/>
+                <rect x="541" y="27" width="92" height="87"/>
+              </g>
+              <g fill="#faf8f1" stroke="#c9cdd1" stroke-width="1.5">
+                <path d="M0 142H660V209H0z"/><path d="M185 0H251V350H185z"/><path d="M466 0H520V350H466z"/>
+              </g>
+              <path d="M0 175H660M218 0V350M493 0V350" fill="none" stroke="#afb9c1" stroke-dasharray="9 9"/>
+              <g stroke="#8d9dab" stroke-width="2" fill="none">
+                <path d="M71 40l15 19H56z M127 71l15 19h-30z M563 268l13 17h-26z M603 286l13 17h-26z"/>
+                <path d="M95 60v19m5-9H90M63 75v17m5-9H58M599 257v16m5-8h-10"/>
+              </g>
+              <g fill="#465870" font-size="13" class="svg-label"><text x="294" y="82">LIBRARY</text><text x="40" y="265">GYM</text><text x="531" y="70">BUS LOOP</text></g>
+              <g fill="#728396" font-size="11" class="svg-label"><text x="286" y="196">CEDAR AVE</text><text x="297" y="288">SCIENCE HALL</text></g>
+              <g fill="none" stroke="#a6b3bf" stroke-width="3"><path d="M173 146v58m-7-58v58m-7-58v58M523 146v58m7-58v58m7-58v58M186 225h63m-63 7h63m-63 7h63"/></g>
+            </svg>
+            <div id="pins"></div>
+            <span id="map-key" class="map-key mono">SCHEMATIC / NOT TO SCALE</span>
+          </div>
+          <div class="map-bottom"><div><strong id="site-name"></strong><p id="site-summary"></p></div><label class="file-label">Load local counts<input id="counts-file" type="file" accept=".json,application/json" aria-label="Load local counts"></label></div>
+          <p id="import-status" class="import-status" role="status" hidden></p>
+          <button type="button" id="reset-map" class="secondary reset-map" hidden>Return to fictional map</button>
+        </article>
+        <article class="card replay">
+          <header class="card-head"><span class="mono">B. CROSSING REPLAY</span><span class="tag blue">Synthetic tracks</span></header>
+          <div class="replay-body">
+            <label class="small-label" for="scenario">Crossing scenario</label>
+            <select id="scenario"><option value="close">Close pass</option><option value="yield">Driver yields</option><option value="jitter">One-frame tracker glitch</option></select>
+            <svg class="track-view" viewBox="0 0 320 130" aria-label="Schematic of pedestrian and vehicle tracks in the replay">
+              <rect x="0" y="32" width="320" height="68" fill="#e4e9ee"/>
+              <path d="M0 66H320" stroke="#a6b4c3" stroke-width="2" stroke-dasharray="8 7"/>
+              <path d="M165 34v64m8-64v64m8-64v64m8-64v64m8-64v64" stroke="#faf8f1" stroke-width="3"/>
+              <path id="gap-line" stroke="#b54925" stroke-width="2" stroke-dasharray="3 3"/>
+              <circle id="pedestrian" r="7" fill="#244b9a" stroke="#fff" stroke-width="2"/>
+              <rect id="vehicle" width="23" height="13" rx="4" fill="#c36034" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div class="track-legend"><span><i></i> Person</span><span><i></i> Vehicle</span><span id="frame-time" class="mono"></span></div>
+            <button type="button" class="primary" id="replay">▶ Play crossing</button>
+            <div class="result" id="street-result" aria-live="polite"></div>
+          </div>
+        </article>
+      </div>
+      <details class="lab">
+        <summary><span><b>Quantum lab 01</b> / Hide one crossing report</span><span class="mono">H → MEASURE</span></summary>
+        <div class="lab-body">
+          <p>Two simulated Hadamard measurements make two fair bits. In one of four outcomes the report flips. One report is less revealing; the average of many reports can be corrected for the known noise.</p>
+          <button type="button" id="sample" class="secondary">Run 512 simulated reports</button>
+          <output id="sample-result" aria-live="polite">Experiment input: 30% underlying close calls. Not applied to the hotspot map.</output>
+        </div>
+      </details>
+    </section>
+
+    <section id="call" aria-labelledby="call-title" hidden>
+      <div class="section-head">
+        <div><p class="eyebrow">02 / CALL SAFETY</p><h2 id="call-title">Call Check</h2></div>
+        <p>A second set of ears for a suspicious call. Start a fictional script or test a phrase of your own.</p>
+      </div>
+      <div class="workbench">
+        <article class="card">
+          <header class="card-head"><span class="mono">A. CALL INPUT</span><span class="tag">Text demo · no microphone</span></header>
+          <div class="call-body">
+            <label class="small-label" for="call-scenario">Scripted sample</label>
+            <select id="call-scenario"><option value="gift">Gift-card demand</option><option value="code">Verification-code request</option><option value="normal">Ordinary callback</option></select>
+            <div id="transcript" class="transcript"></div>
+            <button type="button" id="play-call" class="primary">▶ Play transcript</button>
+            <form id="custom-call">
+              <label class="small-label" for="custom-text">Or check a line of your own</label>
+              <textarea id="custom-text" maxlength="500" rows="2" placeholder="Type a fictional line. Don't enter real codes." required></textarea>
+              <button type="submit" class="secondary">Check line</button>
+            </form>
+          </div>
+        </article>
+        <article class="card">
+          <header class="card-head"><span class="mono">B. SIGNAL CHECK</span><span class="tag blue">Phrase-based rules</span></header>
+          <div class="call-body">
+            <div id="call-result" class="result call-result" aria-live="polite"></div>
+            <ul id="signals" class="signals"></ul>
+            <p class="quiet">No match does not mean a call is safe. A matching phrase can also occur in a legitimate conversation.</p>
+          </div>
+        </article>
+      </div>
+      <details class="lab">
+        <summary><span><b>Quantum lab 02</b> / Catch an eavesdropper</span><span class="mono">BB84 SIMULATION</span></summary>
+        <div class="lab-body">
+          <p>If a future version sent alerts to another device, it would need a secure channel. This model of BB84 explores what happens when someone measures the qubits in transit. It does not encrypt calls, send alerts, or use quantum hardware.</p>
+          <label class="toggle"><input type="checkbox" id="eve"> Simulate an interceptor</label>
+          <button type="button" id="bb84" class="secondary">Send 256 simulated qubits</button>
+          <output id="bb84-result" aria-live="polite">Only measurements made in matching bases are compared.</output>
+        </div>
+      </details>
+    </section>
+    <footer id="about">
+      <div><p class="eyebrow">BUILD NOTES</p><p>The browser runs on fictional data. Optional local scripts use YOLO + ByteTrack and Vosk. Neither browser demo requests access to a camera or microphone.</p></div>
+      <div><p class="eyebrow">LESS DATA BY DESIGN</p><p>The camera script exports counts by frame cell, never video or track IDs. The call script reports rule categories, not audio or transcript text.</p></div>
+    </footer>
+  </main>
+</body>
+</html>

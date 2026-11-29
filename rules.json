@@ -1,0 +1,6 @@
+[
+  {"id":"payment","label":"Unusual payment","weight":3,"phrases":["gift card","gift cards","wire transfer","bitcoin","crypto wallet"]},
+  {"id":"urgency","label":"Time pressure","weight":1,"phrases":["right now","immediately","final warning","within the hour","today only"]},
+  {"id":"secrecy","label":"Secrecy request","weight":2,"phrases":["do not tell anyone","don't tell anyone","keep this between us","do not hang up","don't hang up"]},
+  {"id":"code","label":"Code request","weight":3,"phrases":["read me the code","tell me the code","send me the code","give me the verification code","share your one time code"]}
+]
