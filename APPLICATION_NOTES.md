@@ -22,6 +22,8 @@ Lead with Curb Watch if you can run it on a staged clip and hand-check the count
 
 ## Laptop-only Call Check demo
 
+See the [60-second video script](CALL_CHECK_DEMO_SCRIPT.md) and the [Call Check one-pager](ONE_PAGER.md) for the demo flow and labeled benchmark results.
+
 The [FBI's 2025 IC3 report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) lists about $7.7 billion in reported losses for complainants age 60 and older. That's broader than phone scams; do not present it as phone-scam losses or as a result of this project.
 
 For a short demo, show the built-in input name, disconnect the network, and read a gift-card request into the laptop mic. Show the warning reason, then read an ordinary callback. If you include the optional post-quantum exercise, call it an in-memory round trip for a fictional alert, not a family messaging service. Compare the two reported speech model sizes, but don't use the synthetic speech benchmark as evidence about accents or real calls.

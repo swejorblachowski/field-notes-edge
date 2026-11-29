@@ -12,6 +12,8 @@ python3 -m http.server 8000 --directory site
 
 Open [localhost:8000](http://localhost:8000). Use a local server rather than double-clicking the HTML file.
 
+For the application, see the [Call Check one-pager](ONE_PAGER.md) and [60-second scripted video outline](CALL_CHECK_DEMO_SCRIPT.md).
+
 | Demo | What to try | What is real? |
 | --- | --- | --- |
 | Curb Watch | Play the close pass, then the one-frame glitch. Try a different hotspot or load a counts export. | The browser calculates proximity from scripted tracks. The separate Python tool runs YOLO and ByteTrack on approved input. |

@@ -2,6 +2,25 @@
 
 These are additions to Call Check, not a new required setup. Call Check still uses Vosk by default. The experiments use only a computer CPU; the audio benchmark uses a synthesized voice and does not need a microphone.
 
+## Run on your laptop
+
+From the repository root, set up Python 3.12, download the Zipformer files as shown below, and install FFmpeg with Flite. Install both requirements files and run:
+
+```sh
+python -m pip install -r edge/requirements-tripwire.txt -r bench/requirements-crypto.txt
+python bench/run.py --output bench/results/laptop
+```
+
+This writes `speech.csv`, `crypto.csv`, and `run.json` into the new directory. It does not record audio, read a microphone, or submit anything to GitHub. Only use the `laptop` folder name when the command ran on your laptop. The runner refuses to overwrite an existing directory; use a new name for repeats. Review the files before committing them. The laptop run still uses synthetic speech, so label its hardware and its input separately.
+
+To put a completed local run in the repository:
+
+```sh
+git add bench/results/laptop
+git commit -m "Add Tripwire laptop benchmark results"
+git push
+```
+
 ## Streaming recognition
 
 ```sh
