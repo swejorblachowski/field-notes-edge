@@ -1,0 +1,5 @@
+mode,sample_rate_hz,threads,utterances,audio_seconds,model_bytes,real_time_factor,word_errors,reference_words,wer_percent
+fp32,16000,2,8,29.71,263767440,0.1776,15,67,22.39
+int8,16000,2,8,29.71,72466360,0.1384,15,67,22.39
+fp32,8000,2,8,29.71,263767440,0.2043,29,67,43.28
+int8,8000,2,8,29.71,72466360,0.1391,30,67,44.78

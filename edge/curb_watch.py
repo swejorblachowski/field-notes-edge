@@ -62,7 +62,7 @@ def frame_tracks(boxes, shape, calibration, grid, cv2, np):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--camera", type=int, help="Local webcam index, usually 0")
+    source.add_argument("--camera", type=int, help="Computer's built-in webcam index, usually 0")
     source.add_argument("--clip", type=Path, help="An approved local video file")
     geometry = parser.add_mutually_exclusive_group(required=True)
     geometry.add_argument("--calibration", type=Path, help="Known flat rectangle and dimensions")

@@ -18,9 +18,9 @@ Open [localhost:8000](http://localhost:8000). Use a local server rather than dou
 | Call Check | Play the gift-card call, then the ordinary callback. Type a made-up line to try the same phrase rules. | The browser uses scripted or typed text. The separate Python tool streams PCM through Vosk and applies the same rule list. |
 | Quantum labs | Run the reporting experiment; then switch on interception in BB84 and compare the error rates. | Both are state-vector simulations running on a classical CPU. Neither is part of the safety decision path. |
 
-## Curb Watch on a computer or Pi 5
+## Curb Watch on a computer
 
-Use Python 3.12 in a virtual environment. Try a staged clip first. For live capture, use a permitted fixed USB camera; no preview, crop, audio, or video writer is used. Dependency and weight installation require internet once. Raspberry Pi performance depends on your OS, model, and camera; this is not a claimed real-time Pi benchmark.
+Use Python 3.12 in a virtual environment. Try a staged clip first. For live capture, put the laptop on a stable surface and use its built-in webcam in a permitted location. Allow camera access in the computer's settings if prompted. The script does not write images, audio, or video. Dependencies and weights are downloaded during setup.
 
 ```sh
 python3.12 -m venv .venv
@@ -56,7 +56,7 @@ To plot several sites, use the same file picker with a separate site-list JSON. 
 
 ## Call Check on a computer
 
-The mic mode listens to nearby speech, such as a staged speakerphone conversation; it does not connect to a landline or intercept telephone audio. For a first test, read a script yourself or have a consenting partner read it. Depending on the OS, you may need to install PortAudio.
+The mic mode uses the computer's built-in microphone to hear nearby speech. It does not connect to a phone line. For a fully computer-only demo, read the script aloud or play staged speech from your computer speakers. Use consenting participants only. Select the built-in microphone in system settings and grant your terminal microphone access if prompted. Depending on the OS, you may need PortAudio.
 
 ```sh
 source .venv/bin/activate
@@ -64,10 +64,12 @@ python -m pip install -r edge/requirements-call.txt
 curl -fLO https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
 mkdir -p models
 unzip vosk-model-small-en-us-0.15.zip -d models
-python edge/call_check.py --mic --model models/vosk-model-small-en-us-0.15
+python edge/call_check.py --mic
 ```
 
 Say “Read me the code right now” for a positive example, or “Your jacket is at the front desk” for a comparison. Only rule categories are printed. The program holds recent transcript text in RAM for up to roughly 20 seconds after a segment is finalized (and caps long live segments); it never intentionally writes audio or transcript files. It does not control OS swap or terminal logging. This is a phrase matcher, not a trained fraud model. Benign conversations can trigger it, and speech recognition or unfamiliar phrasing can miss a scam.
+
+If the wrong input is selected, run `python edge/call_check.py --list-inputs`, then `python edge/call_check.py --mic --device N` with the number for the built-in microphone. Once setup is complete, disconnect your network and run the demo again to check that it works offline on your machine.
 
 The `--stdin-pcm` mode accepts raw 16 kHz, mono, signed 16-bit little-endian audio. For example, on an FFmpeg build with Flite, this runs a synthetic utterance without writing an audio file:
 
@@ -82,6 +84,10 @@ ffmpeg -hide_banner -loglevel error -f lavfi \
 
 - **Curb Watch:** The simulator applies a Hadamard gate to a fresh zero state, then samples the resulting 50/50 measurement probabilities. Two independent draws flip a yes/no report one quarter of the time. If the true yes rate is \(p\), the expected reported rate is \(0.25+0.5p\). The demo estimates \(p\) from the observed rate. This is an educational randomized-response experiment, not a privacy guarantee for exported footage or counts; an ordinary random coin gives the same statistics.
 - **Call Check:** The BB84 demo models preparing and measuring a bit in the Z or X basis. It compares all matching-basis measurements to show errors, rather than keeping any bits as a key. In the ideal, noiseless scenario there are no mismatches without Eve. When Eve intercepts and resends every state, she uses the wrong basis half the time, and half of those matching-basis bits change on average. The demo never encrypts, protects or transmits a real message.
+
+## Optional Call Check experiments
+
+[Tripwire benchmarks](bench/README.md) adds a computer-only Zipformer comparison and a separate, local post-quantum encryption exercise. They do not change the Vosk quickstart, the browser demos, or what information Call Check retains.
 
 ## Read and test the code
 

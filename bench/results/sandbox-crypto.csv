@@ -1,0 +1,2 @@
+rounds,keygen_median_us,encap_median_us,decap_median_us,mlkem_public_bytes,mlkem_capsule_bytes,x25519_public_bytes
+1000,119.12,23.85,35.85,1184,1088,32
