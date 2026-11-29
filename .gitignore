@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.wav
+*.mp4
+models/
+*-counts.json
+*-counts.json.tmp
+my-calibration.json
+sites-local.json
+vosk-model-*.zip
+.DS_Store
