@@ -9,7 +9,8 @@ const scripts = {
 };
 
 function showPage() {
-  const call = location.hash === "#call";
+  const section = location.hash.slice(1);
+  const call = section === "call" || (section !== "curb" && document.body.dataset.start === "call");
   ui("curb").hidden = call;
   ui("call").hidden = !call;
   ui("curb-link").toggleAttribute("aria-current", !call);
